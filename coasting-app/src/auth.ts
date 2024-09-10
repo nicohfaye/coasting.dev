@@ -41,7 +41,7 @@ interface DatabaseUserAttributes {
   githubId: string | null;
 }
 
-export const validaterequest = cache(
+export const validateRequest = cache(
   async (): Promise<
     { user: User; session: Session } | { user: null; session: null }
   > => {
