@@ -10,9 +10,9 @@ const Layout = async ({ children }: { children: React.ReactNode }) => {
 
   return (
     <SessionProvider value={session}>
-      <div className="flex min-h-screen flex-col">
+      <div className="flex min-h-screen flex-col bg-card text-secondary-foreground">
         <Navbar />
-        <div className="max-w-7xl mx-auto p-5">{children}</div>
+        <div className="mx-auto max-w-7xl p-5">{children}</div>
       </div>
     </SessionProvider>
   );
