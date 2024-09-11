@@ -9,6 +9,20 @@ export const metadata: Metadata = {
     default: "Coasting",
   },
   description: "My personal platform",
+  icons: {
+    icon: [
+      {
+        media: "(prefers-color-scheme: light)",
+        url: "/sparkle_light.svg",
+        href: "/sparkle_light.svg",
+      },
+      {
+        media: "(prefers-color-scheme: dark)",
+        url: "/sparkle_dark.svg",
+        href: "/sparkle_dark.svg",
+      },
+    ],
+  },
 };
 
 export default function RootLayout({

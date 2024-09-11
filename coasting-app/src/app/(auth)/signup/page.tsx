@@ -34,7 +34,7 @@ const RegisterPage = () => {
             </div>
           </div>
         </div>
-        <div className="hidden w-1/2 bg-[#111] p-10 font-medium md:flex md:justify-end">
+        <div className="hidden w-1/2 bg-primary p-10 font-medium md:flex md:justify-end">
           <div className="flex h-6 space-x-1 text-primary-foreground">
             <div className="flex items-center justify-center">COASTING</div>
             <div className="flex items-center justify-center">
