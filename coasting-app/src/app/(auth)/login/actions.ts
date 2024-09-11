@@ -16,16 +16,26 @@ export async function login(
 
     const existingUser = await prisma.user.findFirst({
       where: {
-        username: {
-          equals: username,
-          mode: "insensitive",
-        },
+        OR: [
+          {
+            username: {
+              equals: username,
+              mode: "insensitive",
+            },
+          },
+          {
+            email: {
+              equals: username,
+              mode: "insensitive",
+            },
+          },
+        ],
       },
     });
 
     if (!existingUser || !existingUser.passwordHash) {
       return {
-        error: "Incorrect username or password",
+        error: "Incorrect username/email or password",
       };
     }
 
