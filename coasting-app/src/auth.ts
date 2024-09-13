@@ -1,10 +1,10 @@
 import { PrismaAdapter } from "@lucia-auth/adapter-prisma";
-import prisma from "./lib/prisma";
+import db from "./lib/db";
 import { Lucia, Session, User } from "lucia";
 import { cache } from "react";
 import { cookies } from "next/headers";
 
-const adapter = new PrismaAdapter(prisma.session, prisma.user);
+const adapter = new PrismaAdapter(db.session, db.user);
 
 export const lucia = new Lucia(adapter, {
   sessionCookie: {
@@ -19,6 +19,7 @@ export const lucia = new Lucia(adapter, {
       username: databaseUserAttributes.username,
       displayName: databaseUserAttributes.displayName,
       avatarUrl: databaseUserAttributes.avatarUrl,
+      role: databaseUserAttributes.role,
       googleId: databaseUserAttributes.googleId,
       githubId: databaseUserAttributes.githubId,
     };
@@ -39,6 +40,7 @@ interface DatabaseUserAttributes {
   avatarUrl: string | null;
   googleId: string | null;
   githubId: string | null;
+  role: string;
 }
 
 export const validateRequest = cache(

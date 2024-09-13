@@ -1,7 +1,7 @@
 "use server";
 
 import { lucia } from "@/auth";
-import prisma from "@/lib/prisma";
+import db from "@/lib/db";
 import { registerSchema, RegisterValues } from "@/schemas/validation";
 import { hash } from "@node-rs/argon2";
 import { generateIdFromEntropySize } from "lucia";
@@ -24,7 +24,7 @@ export async function signUp(
 
     const userId = generateIdFromEntropySize(10);
 
-    const existingUsername = await prisma.user.findFirst({
+    const existingUsername = await db.user.findFirst({
       where: {
         username: {
           equals: username,
@@ -37,7 +37,7 @@ export async function signUp(
       return { error: "Username already taken" };
     }
 
-    const existingEmail = await prisma.user.findFirst({
+    const existingEmail = await db.user.findFirst({
       where: {
         email: {
           equals: email,
@@ -50,10 +50,10 @@ export async function signUp(
       return { error: "Email already in use" };
     }
 
-    await prisma.user.create({
+    await db.user.create({
       data: {
         id: userId,
-        username: username,
+        username: username.toLowerCase(),
         displayName: username,
         email: email,
         passwordHash: hashedPassword,

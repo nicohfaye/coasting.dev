@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { Input } from "./ui/input";
-import { Search } from "@geist-ui/icons";
+import { Search } from "lucide-react";
 
 const SearchField = () => {
   const router = useRouter();

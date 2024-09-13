@@ -1,6 +1,6 @@
 "use server";
 
-import prisma from "@/lib/prisma";
+import db from "@/lib/db";
 import { loginSchema, LoginValues } from "@/schemas/validation";
 import { isRedirectError } from "next/dist/client/components/redirect";
 import { verify } from "@node-rs/argon2";
@@ -14,7 +14,7 @@ export async function login(
   try {
     const { username, password } = loginSchema.parse(credentials);
 
-    const existingUser = await prisma.user.findFirst({
+    const existingUser = await db.user.findFirst({
       where: {
         OR: [
           {
