@@ -26,11 +26,11 @@ const HoverCardCustom = ({
 }: HoverCardProps) => {
   return (
     <HoverCard>
-      <HoverCardTrigger asChild>
-        <Link href={`/profile/${username}`}>
+      <HoverCardTrigger className="align-top" asChild>
+        <Link className="p- h-4" href={`/profile/${username}`}>
           <Button
             variant="link"
-            className="text-md p-0 text-secondary-foreground"
+            className="text-md h-4 p-0 align-top text-secondary-foreground"
           >
             @{username}
           </Button>
