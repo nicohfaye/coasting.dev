@@ -1,6 +1,5 @@
 import { validateRequest } from "@/auth";
 import db from "@/lib/db";
-import { userDataSelect } from "@/lib/types";
 import { BadgeCheck, Loader2, UserRound } from "lucide-react";
 import { Suspense } from "react";
 import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
@@ -8,6 +7,8 @@ import { Button } from "./ui/button";
 import Link from "next/link";
 import { unstable_cache } from "next/cache";
 import { formatNumber } from "@/lib/utils";
+import FollowButton from "./FollowButton";
+import { getUserDataSelect } from "@/lib/types";
 
 const TrendsSidebar = () => {
   return (
@@ -29,8 +30,13 @@ const WhoToFollow = async () => {
       NOT: {
         id: user.id,
       },
+      followers: {
+        none: {
+          followerId: user.id,
+        },
+      },
     },
-    select: userDataSelect,
+    select: getUserDataSelect(user.id),
     take: 5,
   });
 
@@ -66,7 +72,15 @@ const WhoToFollow = async () => {
               </p>
             </div>
           </Link>
-          <Button>Follow</Button>
+          <FollowButton
+            userId={user.id}
+            initialState={{
+              followers: user._count.followers,
+              isFollowedByUser: user.followers.some(
+                ({ followerId }) => followerId === user.id,
+              ),
+            }}
+          />
         </div>
       ))}
     </div>

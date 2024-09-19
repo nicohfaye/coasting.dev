@@ -2,7 +2,7 @@
 
 import { validateRequest } from "@/auth";
 import db from "@/lib/db";
-import { postDataInclude } from "@/lib/types";
+import { getPostDataInclude } from "@/lib/types";
 
 export const deletePost = async (id: string) => {
   const { user } = await validateRequest();
@@ -22,7 +22,7 @@ export const deletePost = async (id: string) => {
     where: {
       id: id,
     },
-    include: postDataInclude,
+    include: getPostDataInclude(user.id),
   });
 
   return deletedPost;

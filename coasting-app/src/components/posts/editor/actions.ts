@@ -2,7 +2,8 @@
 
 import { validateRequest } from "@/auth";
 import db from "@/lib/db";
-import { postDataInclude } from "@/lib/types";
+import { getPostDataInclude } from "@/lib/types";
+
 import { createPostSchema } from "@/schemas/validation";
 
 export const submitPost = async (input: string) => {
@@ -16,7 +17,7 @@ export const submitPost = async (input: string) => {
       content,
       userId: user.id,
     },
-    include: postDataInclude,
+    include: getPostDataInclude(user.id),
   });
 
   return newPost;

@@ -1,12 +1,11 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-/*
-:root {
-  --background: #e7e7e7;
-  --foreground: #171717;
-}
 
+/* :root {
+  overflow: auto;
+} */
+/*
 @media (prefers-color-scheme: dark) {
   :root {
     --background: #1a1a1a;
