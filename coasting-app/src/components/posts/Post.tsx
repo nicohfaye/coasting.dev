@@ -1,16 +1,16 @@
-"use client";
+'use client';
 
-import { PostData } from "@/lib/types";
-import Link from "next/link";
-import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
-import { BadgeCheck, UserRound } from "lucide-react";
+import { PostData } from '@/lib/types';
+import Link from 'next/link';
+import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
+import { BadgeCheck, UserRound } from 'lucide-react';
 
-import { Badge } from "../ui/badge";
-import HoverCardCustom from "../HoverCardCustom";
-import { Tooltip, TooltipContent, TooltipTrigger } from "../ui/tooltip";
-import { formatRelativeDate } from "@/lib/utils";
-import { useSession } from "@/app/(main)/SessionProvider";
-import PostMoreButton from "./PostMoreButton";
+import { Badge } from '../ui/badge';
+import HoverCardCustom from '../HoverCardCustom';
+import { Tooltip, TooltipContent, TooltipTrigger } from '../ui/tooltip';
+import { formatRelativeDate } from '@/lib/utils';
+import { useSession } from '@/app/(main)/SessionProvider';
+import PostMoreButton from './PostMoreButton';
 
 interface PostProps {
   post: PostData;
@@ -26,7 +26,7 @@ export default function Post({ post }: PostProps) {
           <Link className="p-0" href={`/users/${post.user.username}`}>
             <Avatar>
               <AvatarImage
-                src={post.user.avatarUrl || ""}
+                src={post.user.avatarUrl || ''}
                 className="object-cover"
               />
               <AvatarFallback className="">
@@ -43,7 +43,7 @@ export default function Post({ post }: PostProps) {
               {post.user.displayName}
             </Link> */}
               <HoverCardCustom
-                avatarUrl={post.user.avatarUrl ?? ""}
+                avatarUrl={post.user.avatarUrl ?? ''}
                 username={post.user.username}
                 displayName={post.user.displayName}
                 joinedAt={post.createdAt}
@@ -51,7 +51,7 @@ export default function Post({ post }: PostProps) {
                 role={post.user.role}
               />
               <div>
-                {post.user.role === "ADMIN" && (
+                {post.user.role === 'ADMIN' && (
                   // <Badge variant="default">Admin</Badge>
                   <Tooltip>
                     <TooltipTrigger asChild>

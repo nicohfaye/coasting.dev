@@ -1,4 +1,4 @@
-import { useInView } from "react-intersection-observer";
+import { useInView } from 'react-intersection-observer';
 
 interface InfiniteScrollContainerProps extends React.PropsWithChildren {
   onBottomReached: () => void;
@@ -11,7 +11,7 @@ const InfiniteScrollContainer = ({
   className,
 }: InfiniteScrollContainerProps) => {
   const { ref } = useInView({
-    rootMargin: "200px",
+    rootMargin: '200px',
     onChange(inView) {
       if (inView) {
         onBottomReached();

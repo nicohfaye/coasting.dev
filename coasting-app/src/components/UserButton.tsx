@@ -1,4 +1,4 @@
-"use client";
+'use client';
 
 import {
   DropdownMenu,
@@ -11,8 +11,8 @@ import {
   DropdownMenuPortal,
   DropdownMenuSubContent,
   DropdownMenuSubTrigger,
-} from "@/components/ui/dropdown-menu";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+} from '@/components/ui/dropdown-menu';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import {
   Check,
   MonitorCog,
@@ -21,14 +21,14 @@ import {
   SunMoon,
   User,
   UserRound,
-} from "lucide-react";
-import { LogIn, LogOut, Settings } from "lucide-react";
-import Link from "next/link";
-import { useEffect, useState } from "react";
-import { useSession } from "@/app/(main)/SessionProvider";
-import LogoutButton from "./LogoutButton";
-import { cn } from "@/lib/utils";
-import { useTheme } from "next-themes";
+} from 'lucide-react';
+import { LogIn, LogOut, Settings } from 'lucide-react';
+import Link from 'next/link';
+import { useEffect, useState } from 'react';
+import { useSession } from '@/app/(main)/SessionProvider';
+import LogoutButton from './LogoutButton';
+import { cn } from '@/lib/utils';
+import { useTheme } from 'next-themes';
 
 interface UserButtonProps {
   className?: string;
@@ -39,9 +39,9 @@ const UserButton = ({ className }: UserButtonProps) => {
   const { theme, setTheme } = useTheme();
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger className={cn("rounded-full", className)}>
+      <DropdownMenuTrigger className={cn('rounded-full', className)}>
         <Avatar>
-          <AvatarImage src={user.avatarUrl || ""} className="object-cover" />
+          <AvatarImage src={user.avatarUrl || ''} className="object-cover" />
           <AvatarFallback className="">
             <UserRound size={24} className="text-primary" />
           </AvatarFallback>
@@ -75,20 +75,20 @@ const UserButton = ({ className }: UserButtonProps) => {
               </DropdownMenuSubTrigger>
               <DropdownMenuPortal>
                 <DropdownMenuSubContent>
-                  <DropdownMenuItem onClick={() => setTheme("system")}>
+                  <DropdownMenuItem onClick={() => setTheme('system')}>
                     <MonitorCog className="mr-2 size-4" />
                     System
-                    {theme === "system" && <Check className="ms-2 size-4" />}
+                    {theme === 'system' && <Check className="ms-2 size-4" />}
                   </DropdownMenuItem>
-                  <DropdownMenuItem onClick={() => setTheme("light")}>
+                  <DropdownMenuItem onClick={() => setTheme('light')}>
                     <Sun className="mr-2 size-4" />
                     Light
-                    {theme === "light" && <Check className="ms-2 size-4" />}
+                    {theme === 'light' && <Check className="ms-2 size-4" />}
                   </DropdownMenuItem>
-                  <DropdownMenuItem onClick={() => setTheme("dark")}>
+                  <DropdownMenuItem onClick={() => setTheme('dark')}>
                     <Moon className="mr-2 size-4" />
                     Dark
-                    {theme === "dark" && <Check className="ms-2 size-4" />}
+                    {theme === 'dark' && <Check className="ms-2 size-4" />}
                   </DropdownMenuItem>
                 </DropdownMenuSubContent>
               </DropdownMenuPortal>

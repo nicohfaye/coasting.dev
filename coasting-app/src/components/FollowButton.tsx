@@ -1,11 +1,11 @@
-"use client";
+'use client';
 
-import { useToast } from "@/hooks/use-toast";
-import { useFollowerInfo } from "@/hooks/useFollowerInfo";
-import { FollowerInfo } from "@/lib/types";
-import { QueryKey, useMutation, useQueryClient } from "@tanstack/react-query";
-import { Button } from "./ui/button";
-import kyInstance from "@/lib/ky";
+import { useToast } from '@/hooks/use-toast';
+import { useFollowerInfo } from '@/hooks/useFollowerInfo';
+import { FollowerInfo } from '@/lib/types';
+import { QueryKey, useMutation, useQueryClient } from '@tanstack/react-query';
+import { Button } from './ui/button';
+import kyInstance from '@/lib/ky';
 
 interface FollowButtonProps {
   userId: string;
@@ -19,7 +19,7 @@ const FollowButton = ({ userId, initialState }: FollowButtonProps) => {
 
   const { data } = useFollowerInfo(userId, initialState);
 
-  const queryKey: QueryKey = ["follower-indo", userId];
+  const queryKey: QueryKey = ['follower-indo', userId];
 
   const { mutate } = useMutation({
     mutationFn: () =>
@@ -44,18 +44,18 @@ const FollowButton = ({ userId, initialState }: FollowButtonProps) => {
       queryClient.setQueryData(queryKey, context?.previousState);
       console.error(error);
       toast({
-        variant: "destructive",
-        description: "Something went wrong. Please try again",
+        variant: 'destructive',
+        description: 'Something went wrong. Please try again',
       });
     },
   });
 
   return (
     <Button
-      variant={data.isFollowedByUser ? "secondary" : "default"}
+      variant={data.isFollowedByUser ? 'secondary' : 'default'}
       onClick={() => mutate()}
     >
-      {data.isFollowedByUser ? "Unfollow" : "Follow"}
+      {data.isFollowedByUser ? 'Unfollow' : 'Follow'}
     </Button>
   );
 };

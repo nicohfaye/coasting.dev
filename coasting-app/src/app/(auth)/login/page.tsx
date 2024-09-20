@@ -1,11 +1,11 @@
-import { Metadata } from "next";
-import LoginForm from "./LoginForm";
-import Link from "next/link";
-import { Button } from "@/components/ui/button";
-import { Globe } from "@geist-ui/icons";
+import { Metadata } from 'next';
+import LoginForm from './LoginForm';
+import Link from 'next/link';
+import { Button } from '@/components/ui/button';
+import { Globe } from '@geist-ui/icons';
 
 export const metadata: Metadata = {
-  title: "Login",
+  title: 'Login',
 };
 
 export default function Page() {

@@ -1,13 +1,13 @@
-import { validateRequest } from "@/auth";
-import { redirect } from "next/navigation";
-import SessionProvider from "./SessionProvider";
-import Navbar from "./Navbar";
-import MenuBar from "./Menubar";
+import { validateRequest } from '@/auth';
+import { redirect } from 'next/navigation';
+import SessionProvider from './SessionProvider';
+import Navbar from './Navbar';
+import MenuBar from './Menubar';
 
 const Layout = async ({ children }: { children: React.ReactNode }) => {
   const session = await validateRequest();
 
-  if (!session.user) redirect("/login");
+  if (!session.user) redirect('/login');
 
   return (
     <SessionProvider value={session}>

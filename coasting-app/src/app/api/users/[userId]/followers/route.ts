@@ -1,6 +1,6 @@
-import { validateRequest } from "@/auth";
-import db from "@/lib/db";
-import { FollowerInfo } from "@/lib/types";
+import { validateRequest } from '@/auth';
+import db from '@/lib/db';
+import { FollowerInfo } from '@/lib/types';
 
 /**
  * Handles the GET request to retrieve the followers of a user.
@@ -21,7 +21,7 @@ export async function GET(
     const { user: loggedInUser } = await validateRequest();
 
     if (!loggedInUser) {
-      return Response.json({ error: "Unauthorized" }, { status: 401 });
+      return Response.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
     const user = await db.user.findUnique({
@@ -46,7 +46,7 @@ export async function GET(
     });
 
     if (!user) {
-      return Response.json({ error: "User not found" }, { status: 404 });
+      return Response.json({ error: 'User not found' }, { status: 404 });
     }
 
     const data: FollowerInfo = {
@@ -57,7 +57,7 @@ export async function GET(
     return Response.json(data);
   } catch (error) {
     console.log(error);
-    return Response.json({ error: "Internal server error." }, { status: 500 });
+    return Response.json({ error: 'Internal server error.' }, { status: 500 });
   }
 }
 
@@ -67,7 +67,7 @@ export async function GET(
  * @param req - The request object containing the details of the request.
  * @param params - An object containing route parameters.
  * @param params.userId - The ID of the user to be followed.
- * 
+ *
  * @returns A Response object indicating the result of the operation.
  *          - Returns a 401 status with an error message if the user is unauthorized.
  *          - Returns a 200 status if the follow operation is successful.
@@ -81,7 +81,7 @@ export async function POST(
     const { user: loggedInUser } = await validateRequest();
 
     if (!loggedInUser) {
-      return Response.json({ error: "Unauthorized" }, { status: 401 });
+      return Response.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
     await db.follow.upsert({
@@ -102,7 +102,7 @@ export async function POST(
     return new Response();
   } catch (error) {
     console.log(error);
-    return Response.json({ error: "Internal server error" }, { status: 500 });
+    return Response.json({ error: 'Internal server error' }, { status: 500 });
   }
 }
 
@@ -113,7 +113,7 @@ export async function POST(
  * @param params - An object containing route parameters.
  * @param params.userId - The ID of the user whose follower is to be removed.
  * @returns A Response object indicating the result of the operation.
- * 
+ *
  * @throws {Response} 401 - Unauthorized if the user is not logged in.
  * @throws {Response} 500 - Internal server error if an unexpected error occurs.
  */
@@ -125,7 +125,7 @@ export async function DELETE(
     const { user: loggedInUser } = await validateRequest();
 
     if (!loggedInUser) {
-      return Response.json({ error: "Unauthorized" }, { status: 401 });
+      return Response.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
     await db.follow.deleteMany({
@@ -138,6 +138,6 @@ export async function DELETE(
     return new Response();
   } catch (error) {
     console.log(error);
-    return Response.json({ error: "Internal server error" }, { status: 500 });
+    return Response.json({ error: 'Internal server error' }, { status: 500 });
   }
 }

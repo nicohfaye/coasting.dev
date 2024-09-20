@@ -1,13 +1,13 @@
-"use server";
+'use server';
 
-import { lucia } from "@/auth";
-import db from "@/lib/db";
-import { registerSchema, RegisterValues } from "@/schemas/validation";
-import { hash } from "@node-rs/argon2";
-import { generateIdFromEntropySize } from "lucia";
-import { isRedirectError } from "next/dist/client/components/redirect";
-import { cookies } from "next/headers";
-import { redirect } from "next/navigation";
+import { lucia } from '@/auth';
+import db from '@/lib/db';
+import { registerSchema, RegisterValues } from '@/schemas/validation';
+import { hash } from '@node-rs/argon2';
+import { generateIdFromEntropySize } from 'lucia';
+import { isRedirectError } from 'next/dist/client/components/redirect';
+import { cookies } from 'next/headers';
+import { redirect } from 'next/navigation';
 
 export async function signUp(
   credentials: RegisterValues,
@@ -28,26 +28,26 @@ export async function signUp(
       where: {
         username: {
           equals: username,
-          mode: "insensitive",
+          mode: 'insensitive',
         },
       },
     });
 
     if (existingUsername) {
-      return { error: "Username already taken" };
+      return { error: 'Username already taken' };
     }
 
     const existingEmail = await db.user.findFirst({
       where: {
         email: {
           equals: email,
-          mode: "insensitive",
+          mode: 'insensitive',
         },
       },
     });
 
     if (existingEmail) {
-      return { error: "Email already in use" };
+      return { error: 'Email already in use' };
     }
 
     await db.user.create({
@@ -69,7 +69,7 @@ export async function signUp(
       sessionCookie.attributes,
     );
 
-    return redirect("/");
+    return redirect('/');
   } catch (error) {
     // If error is redirect error, throw error to be redirected.
     if (isRedirectError(error)) {
@@ -78,7 +78,7 @@ export async function signUp(
 
     console.log(error);
     return {
-      error: "Something went wrong, please try again.",
+      error: 'Something went wrong, please try again.',
     };
   }
 }

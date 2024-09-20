@@ -1,13 +1,13 @@
-import { useToast } from "@/hooks/use-toast";
-import { PostData, PostsPage } from "@/lib/types";
+import { useToast } from '@/hooks/use-toast';
+import { PostData, PostsPage } from '@/lib/types';
 import {
   InfiniteData,
   QueryFilters,
   useMutation,
   useQueryClient,
-} from "@tanstack/react-query";
-import { usePathname, useRouter } from "next/navigation";
-import { deletePost } from "./actions";
+} from '@tanstack/react-query';
+import { usePathname, useRouter } from 'next/navigation';
+import { deletePost } from './actions';
 
 export const useDeletePostMutation = () => {
   const { toast } = useToast();
@@ -20,7 +20,7 @@ export const useDeletePostMutation = () => {
   const mutation = useMutation({
     mutationFn: deletePost,
     onSuccess: async (deletedPost) => {
-      const queryFilter: QueryFilters = { queryKey: ["post-feed"] };
+      const queryFilter: QueryFilters = { queryKey: ['post-feed'] };
 
       await queryClient.cancelQueries(queryFilter);
 
@@ -39,7 +39,7 @@ export const useDeletePostMutation = () => {
         },
       );
       toast({
-        description: "Post deleted",
+        description: 'Post deleted',
       });
 
       if (pathname === `/posts/${deletedPost.id}`) {
@@ -49,8 +49,8 @@ export const useDeletePostMutation = () => {
     onError: (error) => {
       console.log(error);
       toast({
-        variant: "destructive",
-        description: "Error deleting post. Please try again.",
+        variant: 'destructive',
+        description: 'Error deleting post. Please try again.',
       });
     },
   });

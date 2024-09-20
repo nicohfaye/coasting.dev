@@ -1,12 +1,12 @@
-"use server";
+'use server';
 
-import db from "@/lib/db";
-import { loginSchema, LoginValues } from "@/schemas/validation";
-import { isRedirectError } from "next/dist/client/components/redirect";
-import { verify } from "@node-rs/argon2";
-import { lucia } from "@/auth";
-import { cookies } from "next/headers";
-import { redirect } from "next/navigation";
+import db from '@/lib/db';
+import { loginSchema, LoginValues } from '@/schemas/validation';
+import { isRedirectError } from 'next/dist/client/components/redirect';
+import { verify } from '@node-rs/argon2';
+import { lucia } from '@/auth';
+import { cookies } from 'next/headers';
+import { redirect } from 'next/navigation';
 
 export async function login(
   credentials: LoginValues,
@@ -20,13 +20,13 @@ export async function login(
           {
             username: {
               equals: username,
-              mode: "insensitive",
+              mode: 'insensitive',
             },
           },
           {
             email: {
               equals: username,
-              mode: "insensitive",
+              mode: 'insensitive',
             },
           },
         ],
@@ -35,7 +35,7 @@ export async function login(
 
     if (!existingUser || !existingUser.passwordHash) {
       return {
-        error: "Incorrect username/email or password",
+        error: 'Incorrect username/email or password',
       };
     }
 
@@ -48,7 +48,7 @@ export async function login(
 
     if (!validPassword) {
       return {
-        error: "Incorrect username or password",
+        error: 'Incorrect username or password',
       };
     }
 
@@ -61,12 +61,12 @@ export async function login(
       sessionCookie.attributes,
     );
 
-    return redirect("/");
+    return redirect('/');
   } catch (error) {
     if (isRedirectError(error)) throw error;
     console.log(error);
     return {
-      error: "Something went wrong. Please try again",
+      error: 'Something went wrong. Please try again',
     };
   }
 }

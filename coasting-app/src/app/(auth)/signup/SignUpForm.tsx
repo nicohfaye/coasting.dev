@@ -1,6 +1,6 @@
-"use client";
+'use client';
 
-import { Button } from "@/components/ui/button";
+import { Button } from '@/components/ui/button';
 import {
   Form,
   FormControl,
@@ -8,15 +8,15 @@ import {
   FormItem,
   FormLabel,
   FormMessage,
-} from "@/components/ui/form";
-import { Input } from "@/components/ui/input";
-import { RegisterValues, registerSchema } from "@/schemas/validation";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { useState, useTransition } from "react";
-import { useForm } from "react-hook-form";
-import { signUp } from "./actions";
-import { PasswordInput } from "@/components/PasswordInput";
-import LoadingButton from "@/components/LoadingButton";
+} from '@/components/ui/form';
+import { Input } from '@/components/ui/input';
+import { RegisterValues, registerSchema } from '@/schemas/validation';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { useState, useTransition } from 'react';
+import { useForm } from 'react-hook-form';
+import { signUp } from './actions';
+import { PasswordInput } from '@/components/PasswordInput';
+import LoadingButton from '@/components/LoadingButton';
 
 const SignUpForm = () => {
   const [error, setError] = useState<string>();
@@ -25,9 +25,9 @@ const SignUpForm = () => {
   const form = useForm<RegisterValues>({
     resolver: zodResolver(registerSchema),
     defaultValues: {
-      email: "",
-      username: "",
-      password: "",
+      email: '',
+      username: '',
+      password: '',
     },
   });
 

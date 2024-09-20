@@ -1,7 +1,7 @@
-"use client";
+'use client';
 
-import { Session, User } from "lucia";
-import { createContext, useContext } from "react";
+import { Session, User } from 'lucia';
+import { createContext, useContext } from 'react';
 
 interface SessionContext {
   user: User;
@@ -24,7 +24,7 @@ export default SessionProvider;
 export function useSession() {
   const context = useContext(SessionContext);
   if (!context) {
-    throw new Error("useSession must be used within a SessionProvider");
+    throw new Error('useSession must be used within a SessionProvider');
   }
   return context;
 }

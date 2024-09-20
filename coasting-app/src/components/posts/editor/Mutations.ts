@@ -1,12 +1,12 @@
-import { useToast } from "@/hooks/use-toast";
+import { useToast } from '@/hooks/use-toast';
 import {
   InfiniteData,
   QueryFilters,
   useMutation,
   useQueryClient,
-} from "@tanstack/react-query";
-import { submitPost } from "./actions";
-import { PostsPage } from "@/lib/types";
+} from '@tanstack/react-query';
+import { submitPost } from './actions';
+import { PostsPage } from '@/lib/types';
 
 export const useSubmitPostMutation = () => {
   const { toast } = useToast();
@@ -16,7 +16,7 @@ export const useSubmitPostMutation = () => {
   const mutation = useMutation({
     mutationFn: submitPost,
     onSuccess: async (newPost) => {
-      const queryFilter: QueryFilters = { queryKey: ["post-feed", "for-you"] };
+      const queryFilter: QueryFilters = { queryKey: ['post-feed', 'for-you'] };
 
       await queryClient.cancelQueries(queryFilter);
 
@@ -48,14 +48,14 @@ export const useSubmitPostMutation = () => {
       });
 
       toast({
-        description: "Post created",
+        description: 'Post created',
       });
     },
     onError: (error) => {
       console.log(error);
       toast({
-        variant: "destructive",
-        description: "Failed to post. Please try again.",
+        variant: 'destructive',
+        description: 'Failed to post. Please try again.',
       });
     },
   });

@@ -1,5 +1,5 @@
-import { PostData } from "@/lib/types";
-import { useDeletePostMutation } from "./mutations";
+import { PostData } from '@/lib/types';
+import { useDeletePostMutation } from './mutations';
 import {
   Dialog,
   DialogContent,
@@ -7,8 +7,8 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from "../ui/dialog";
-import LoadingButton from "../LoadingButton";
+} from '../ui/dialog';
+import LoadingButton from '../LoadingButton';
 
 interface DeletePostDialogProps {
   post: PostData;

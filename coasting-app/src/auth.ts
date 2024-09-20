@@ -1,8 +1,8 @@
-import { PrismaAdapter } from "@lucia-auth/adapter-prisma";
-import db from "./lib/db";
-import { Lucia, Session, User } from "lucia";
-import { cache } from "react";
-import { cookies } from "next/headers";
+import { PrismaAdapter } from '@lucia-auth/adapter-prisma';
+import db from './lib/db';
+import { Lucia, Session, User } from 'lucia';
+import { cache } from 'react';
+import { cookies } from 'next/headers';
 
 const adapter = new PrismaAdapter(db.session, db.user);
 
@@ -10,7 +10,7 @@ export const lucia = new Lucia(adapter, {
   sessionCookie: {
     expires: false,
     attributes: {
-      secure: process.env.NODE_ENV === "production",
+      secure: process.env.NODE_ENV === 'production',
     },
   },
   getUserAttributes(databaseUserAttributes) {
@@ -26,7 +26,7 @@ export const lucia = new Lucia(adapter, {
   },
 });
 
-declare module "lucia" {
+declare module 'lucia' {
   interface Register {
     Lucia: typeof lucia;
     DatabaseUserAttributes: DatabaseUserAttributes;

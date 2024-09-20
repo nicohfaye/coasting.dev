@@ -1,8 +1,8 @@
-"use client";
+'use client';
 
-import { useRouter } from "next/navigation";
-import { Input } from "./ui/input";
-import { Search } from "lucide-react";
+import { useRouter } from 'next/navigation';
+import { Input } from './ui/input';
+import { Search } from 'lucide-react';
 
 const SearchField = () => {
   const router = useRouter();

@@ -1,8 +1,8 @@
-"use client";
+'use client';
 
-import { logout } from "@/app/(auth)/actions";
-import { Button } from "@/components/ui/button";
-import { useQueryClient } from "@tanstack/react-query";
+import { logout } from '@/app/(auth)/actions';
+import { Button } from '@/components/ui/button';
+import { useQueryClient } from '@tanstack/react-query';
 
 interface LogoutButtonProps {
   children?: React.ReactNode;

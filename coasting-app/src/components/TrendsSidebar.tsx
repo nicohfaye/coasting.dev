@@ -1,14 +1,14 @@
-import { validateRequest } from "@/auth";
-import db from "@/lib/db";
-import { BadgeCheck, Loader2, UserRound } from "lucide-react";
-import { Suspense } from "react";
-import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
-import { Button } from "./ui/button";
-import Link from "next/link";
-import { unstable_cache } from "next/cache";
-import { formatNumber } from "@/lib/utils";
-import FollowButton from "./FollowButton";
-import { getUserDataSelect } from "@/lib/types";
+import { validateRequest } from '@/auth';
+import db from '@/lib/db';
+import { BadgeCheck, Loader2, UserRound } from 'lucide-react';
+import { Suspense } from 'react';
+import { Avatar, AvatarFallback, AvatarImage } from './ui/avatar';
+import { Button } from './ui/button';
+import Link from 'next/link';
+import { unstable_cache } from 'next/cache';
+import { formatNumber } from '@/lib/utils';
+import FollowButton from './FollowButton';
+import { getUserDataSelect } from '@/lib/types';
 
 const TrendsSidebar = () => {
   return (
@@ -51,7 +51,7 @@ const WhoToFollow = async () => {
           >
             <Avatar>
               <AvatarImage
-                src={user.avatarUrl || ""}
+                src={user.avatarUrl || ''}
                 className="object-cover"
               />
               <AvatarFallback className="">
@@ -63,7 +63,7 @@ const WhoToFollow = async () => {
                 <p className="line-clamp-1 break-all font-semibold hover:underline">
                   {user.displayName}
                 </p>
-                {user.role === "ADMIN" && (
+                {user.role === 'ADMIN' && (
                   <BadgeCheck size={16} className="text-primary" />
                 )}
               </div>
@@ -102,7 +102,7 @@ const getTrendingTopics = unstable_cache(
       count: Number(row.count),
     }));
   },
-  ["trending_topics"],
+  ['trending_topics'],
   {
     revalidate: 3 * 60 * 60,
   },
@@ -115,7 +115,7 @@ const TrendingTopics = async () => {
     <div className="space-y-5 rounded-md bg-card p-5 shadow-sm">
       <div className="text-xl font-bold">Trending hashtags</div>
       {trendingTopics.map(({ hashtag, count }) => {
-        const title = hashtag.split("#")[1];
+        const title = hashtag.split('#')[1];
         return (
           <Link key={title} href={`/hastag/${title}`} className="block">
             <p
@@ -125,7 +125,7 @@ const TrendingTopics = async () => {
               {hashtag}
             </p>
             <p className="text-sm text-muted-foreground">
-              {formatNumber(count)} {count === 1 ? "post" : "posts"}
+              {formatNumber(count)} {count === 1 ? 'post' : 'posts'}
             </p>
           </Link>
         );

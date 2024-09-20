@@ -1,14 +1,14 @@
-"use server";
+'use server';
 
-import { validateRequest } from "@/auth";
-import db from "@/lib/db";
-import { getPostDataInclude } from "@/lib/types";
+import { validateRequest } from '@/auth';
+import db from '@/lib/db';
+import { getPostDataInclude } from '@/lib/types';
 
-import { createPostSchema } from "@/schemas/validation";
+import { createPostSchema } from '@/schemas/validation';
 
 export const submitPost = async (input: string) => {
   const { user } = await validateRequest();
-  if (!user) throw Error("Unauthorized");
+  if (!user) throw Error('Unauthorized');
 
   const { content } = createPostSchema.parse({ content: input });
 

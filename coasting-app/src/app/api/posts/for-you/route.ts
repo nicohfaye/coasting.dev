@@ -1,7 +1,7 @@
-import { validateRequest } from "@/auth";
-import db from "@/lib/db";
-import { getPostDataInclude, PostsPage } from "@/lib/types";
-import { NextRequest } from "next/server";
+import { validateRequest } from '@/auth';
+import db from '@/lib/db';
+import { getPostDataInclude, PostsPage } from '@/lib/types';
+import { NextRequest } from 'next/server';
 
 /**
  * Handles GET requests to fetch a paginated list of posts for the authenticated user.
@@ -14,18 +14,18 @@ import { NextRequest } from "next/server";
  */
 export async function GET(req: NextRequest) {
   try {
-    const cursor = req.nextUrl.searchParams.get("cursor") || undefined;
+    const cursor = req.nextUrl.searchParams.get('cursor') || undefined;
 
     const pageSize = 10;
 
     const { user } = await validateRequest();
     if (!user) {
-      return Response.json({ error: "Unauthorized" }, { status: 401 });
+      return Response.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
     const posts = await db.post.findMany({
       include: getPostDataInclude(user.id),
-      orderBy: { createdAt: "desc" },
+      orderBy: { createdAt: 'desc' },
       take: pageSize + 1,
       cursor: cursor ? { id: cursor } : undefined,
     });
@@ -40,6 +40,6 @@ export async function GET(req: NextRequest) {
     return Response.json(data);
   } catch (error) {
     console.log(error);
-    return Response.json({ error: "Internal server error" }, { status: 500 });
+    return Response.json({ error: 'Internal server error' }, { status: 500 });
   }
 }
